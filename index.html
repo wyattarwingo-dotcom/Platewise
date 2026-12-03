@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Platewise</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{background:#F7F9F8;color:#1A201C;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px}input[type=range]{accent-color:#1B6B4A}
+html.dark{color-scheme:dark}html.dark body{background:#0F1512;color:#E6EDE9}
+html.dark .bg-white{background:#18211C!important}html.dark .bg-\[\#F7F9F8\]{background:#202B25!important}html.dark .bg-\[\#FBFDFC\]{background:#131B17!important}
+html.dark .bg-emerald-50{background:#1B2A22!important}html.dark .bg-emerald-100{background:#24372D!important}html.dark .bg-emerald-200{background:#2F4A3B!important}
+html.dark .text-\[\#164A32\],html.dark .text-\[\#1B6B4A\]{color:#7FD1A5!important}html.dark .text-\[\#1A201C\]{color:#E6EDE9!important}
+html.dark .text-gray-600,html.dark .text-gray-700{color:#A9B7AF!important}html.dark .text-emerald-700,html.dark .text-emerald-800,html.dark .text-emerald-900{color:#8FDDB0!important}
+html.dark .border-emerald-900\/10,html.dark .border-emerald-900\/20,html.dark .border-emerald-200{border-color:rgba(255,255,255,.16)!important}
+html.dark .border-\[\#1A201C\]{border-color:#2C3A32!important}html.dark .bg-\[\#164A32\]{background:#23805A!important}
+html.dark .from-\[\#164A32\]{--tw-gradient-from:#23805A var(--tw-gradient-from-position);--tw-gradient-to:rgb(35 128 90 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+html.dark .from-emerald-100{--tw-gradient-from:#24372D var(--tw-gradient-from-position)}html.dark .to-sky-100{--tw-gradient-to:#1F3340 var(--tw-gradient-to-position)}
+html.dark .bg-amber-50{background:#3A2F12!important}html.dark .border-amber-300{border-color:#8A6D1F!important}html.dark .bg-red-50{background:#3B1D1D!important}html.dark .text-red-800{color:#F0A0A0!important}html.dark .border-red-200{border-color:#7A3030!important}
+html.dark input,html.dark select{background:#202B25;color:#E6EDE9}
+.pm .lg\:grid-cols-2,.pm .md\:grid-cols-3,.pm .sm\:grid-cols-2{grid-template-columns:repeat(1,minmax(0,1fr))!important}.pm .lg\:grid-cols-4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.pm .lg\:flex,.pm .sm\:inline{display:none!important}.pm .lg\:hidden{display:flex!important}.pm .lg\:order-none{order:-9999!important}.pm .sm\:p-10{padding:1.5rem!important}.pm .sm\:w-auto{width:100%!important}</style></head>
+<body><div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect}=React;
+const G='#164A32',G2='#1B6B4A';
+const RESTR=['low-sodium','low-sugar','low-fat','low-purine','low-potassium','low-phosphorus','bland-soft'];
+const ENR=['high-iron','high-protein','high-fiber','high-calcium','immune-boost','calorie-dense','calorie-controlled'];
+const ALL=['no-shellfish','no-fish','no-eggs','no-peanuts','no-soy','no-dairy','no-gluten'];
+const LIFE=['pediatric-friendly','maternal-prenatal','senior-friendly','budget-stretch'];
+const M=(id,name,mealType,costPerServingPhp,calories,protein_g,sodium_mg,sugar_g,iron_mg,ingredients,guardrailTags,allergens)=>({id,name,mealType,costPerServingPhp,calories,protein_g,sodium_mg,sugar_g,iron_mg,ingredients,guardrailTags,allergens});
+const MEALS=[
+M('B1','Arroz Caldo with Egg & Ginger (Atay)','Breakfast',32,330,14,430,2,4.2,['Rice','Chicken liver','Egg','Ginger','Malunggay'],['high-iron','bland-soft','pediatric-friendly','senior-friendly','budget-stretch','low-sugar'],['eggs']),
+M('B2','Tortang Talong with Kamatis','Breakfast',26,290,11,380,4,2.4,['Eggplant','Egg','Tomato','Rice'],['low-sugar','pediatric-friendly','budget-stretch'],['eggs']),
+M('B3','Lugaw nga Monggo with Malunggay','Breakfast',25,280,11,180,2,3.6,['Rice','Mung beans','Malunggay','Ginger'],['low-sodium','low-sugar','low-fat','high-iron','high-fiber','budget-stretch','pediatric-friendly','senior-friendly','bland-soft','maternal-prenatal','low-purine'],[]),
+M('B4','Nilagang Saba & Camote with Itlog','Breakfast',30,340,9,90,14,1.8,['Saba banana','Camote','Egg'],['low-sodium','low-fat','high-fiber','calorie-dense','pediatric-friendly','budget-stretch'],['eggs']),
+M('B5','Binignit (Visayan Root Crop Stew)','Breakfast',34,360,5,60,18,1.5,['Gabi','Camote','Saba','Coconut milk','Sago'],['low-sodium','low-fat','high-fiber','calorie-dense','senior-friendly','pediatric-friendly'],[]),
+M('B6','Daing nga Bangus with Garlic Rice','Breakfast',45,420,24,640,1,2.2,['Bangus','Garlic','Rice'],['high-protein','calorie-dense'],['fish']),
+M('L1','Ginisang Monggo with Kalabasa & Malunggay','Lunch',32,340,16,310,3,5.2,['Mung beans','Kalabasa','Malunggay','Garlic'],['low-sodium','low-sugar','low-fat','high-iron','high-fiber','high-protein','budget-stretch','pediatric-friendly','maternal-prenatal','senior-friendly','low-purine'],[]),
+M('L2','Tinola nga Isda with Malunggay','Lunch',42,260,26,480,2,3.4,['Fresh fish','Ginger','Malunggay','Papaya'],['high-protein','high-iron','low-fat','low-sugar','immune-boost','pediatric-friendly','bland-soft'],['fish']),
+M('L3','Pinakbet na Walang Bagoong','Lunch',30,240,8,220,5,2.8,['Kalabasa','Okra','Sitaw','Ampalaya','Tomato'],['low-sodium','low-sugar','low-fat','high-fiber','calorie-controlled','budget-stretch','senior-friendly','low-purine'],[]),
+M('L4','Tinolang Manok with Sayote','Lunch',48,330,28,420,3,2.6,['Chicken','Sayote','Ginger','Malunggay'],['high-protein','immune-boost','pediatric-friendly','bland-soft','low-sugar','senior-friendly'],[]),
+M('L5','Ensaladang Talong & Kamatis with Boiled Egg','Lunch',27,210,9,190,4,2.0,['Grilled eggplant','Tomato','Onion','Egg','Kalamansi'],['low-sodium','low-sugar','low-fat','calorie-controlled','budget-stretch'],['eggs']),
+M('L6','Sinigang na Isda sa Kalamansi','Lunch',44,280,24,520,2,2.9,['Fish','Kalamansi','Kangkong','Radish'],['high-protein','immune-boost','low-fat','low-sugar'],['fish']),
+M('D1','Inun-unan nga Bangus','Dinner',50,310,27,460,1,2.4,['Bangus','Tomato','Ginger','Kamias'],['high-protein','low-sugar','calorie-controlled','senior-friendly','immune-boost'],['fish']),
+M('D2','Law-uy (Visayan Vegetable Soup)','Dinner',24,150,5,140,3,3.0,['Kalabasa','Okra','Saluyot','Malunggay','Corn'],['low-sodium','low-sugar','low-fat','low-purine','high-fiber','high-iron','bland-soft','calorie-controlled','budget-stretch','senior-friendly','pediatric-friendly','maternal-prenatal'],[]),
+M('D3','Ginataang Kalabasa at Sitaw','Dinner',29,290,7,200,5,2.6,['Kalabasa','Sitaw','Coconut milk'],['low-sodium','low-sugar','high-fiber','calorie-dense','budget-stretch','pediatric-friendly','maternal-prenatal'],[]),
+M('D4','Adobong Kangkong with Tokwa','Dinner',31,260,15,380,2,3.8,['Kangkong','Tokwa','Garlic','Vinegar'],['high-iron','high-protein','budget-stretch','low-sugar','pediatric-friendly'],['soy']),
+M('D5','Ginisang Alamang with Sayote','Dinner',33,230,14,700,2,3.1,['Alamang','Sayote','Garlic','Tomato'],['high-protein','high-calcium','budget-stretch'],['shellfish']),
+M('D6','Nilagang Baboy (Lean) with Pechay','Dinner',52,380,24,360,4,3.2,['Lean pork','Pechay','Saging na saba','Corn'],['high-protein','high-iron','pediatric-friendly','senior-friendly','low-sugar'],[]),
+M('B7','Sinabawang Mais with Malunggay','Breakfast',24,220,6,120,5,2.8,['Sweet corn','Malunggay','Garlic','Rice'],['low-sodium','low-sugar','low-fat','high-fiber','bland-soft','budget-stretch','pediatric-friendly','senior-friendly','low-purine','maternal-prenatal'],[]),
+M('B8','Scrambled Egg with Kangkong & Garlic Rice','Breakfast',29,360,13,340,1,3.5,['Egg','Kangkong','Garlic','Rice'],['high-iron','high-protein','low-sugar','budget-stretch','pediatric-friendly'],['eggs']),
+M('B9','Ginataang Mais (Corn in Coconut Milk)','Breakfast',28,310,5,40,15,1.2,['Sweet corn','Coconut milk','Glutinous rice'],['low-sodium','high-fiber','calorie-dense','pediatric-friendly','budget-stretch'],[]),
+M('B10','Pandesal with Peanut Butter & Saba','Breakfast',33,380,11,290,9,1.9,['Pandesal','Peanut butter','Saba banana'],['high-protein','calorie-dense','pediatric-friendly','budget-stretch'],['peanuts','gluten']),
+M('L7','Ginisang Pechay at Tokwa','Lunch',28,230,14,330,2,3.2,['Pechay','Tokwa','Garlic','Tomato'],['high-iron','high-protein','low-sugar','budget-stretch','pediatric-friendly'],['soy']),
+M('L8','Utan Bisaya (Kalabasa, Okra, Sitaw & Malunggay)','Lunch',26,200,6,160,4,3.4,['Kalabasa','Okra','Sitaw','Malunggay','Ginger'],['low-sodium','low-sugar','low-fat','high-iron','high-fiber','bland-soft','budget-stretch','pediatric-friendly','senior-friendly','maternal-prenatal','low-purine','calorie-controlled'],[]),
+M('L9','Pritong Dilis with Ensaladang Pako','Lunch',35,290,20,410,2,3.0,['Dilis','Pako (fern)','Tomato','Kalamansi'],['high-calcium','high-protein','high-iron','low-sugar','budget-stretch','pediatric-friendly'],['fish']),
+M('L10','Misua with Sayote','Lunch',33,300,10,520,3,1.9,['Misua','Sayote','Garlic','Onion'],['bland-soft','pediatric-friendly','senior-friendly','budget-stretch','low-sugar','low-fat'],['gluten']),
+M('L11','Ginataang Hipon with Kalabasa','Lunch',54,340,22,640,3,2.5,['Hipon','Kalabasa','Coconut milk','Sitaw'],['high-protein','high-calcium','immune-boost','low-sugar'],['shellfish']),
+M('D7','Sabaw nga Togue ug Pechay','Dinner',25,140,7,150,3,2.5,['Mung bean sprouts','Pechay','Garlic','Ginger'],['low-sodium','low-sugar','low-fat','high-fiber','bland-soft','calorie-controlled','budget-stretch','senior-friendly','pediatric-friendly','low-purine'],[]),
+M('D8','Adobong Atay with Kangkong','Dinner',30,250,20,420,1,7.5,['Chicken liver','Kangkong','Garlic','Vinegar'],['high-iron','high-protein','low-sugar','budget-stretch','pediatric-friendly','maternal-prenatal'],[]),
+M('D9','Pinaksiw nga Tilapia with Talong','Dinner',40,270,23,450,2,2.2,['Tilapia','Eggplant','Vinegar','Ginger'],['high-protein','low-fat','low-sugar','senior-friendly','calorie-controlled'],['fish']),
+M('D10','Sopas with Gatas (Macaroni & Veggies)','Dinner',36,340,12,480,5,1.6,['Macaroni','Evaporated milk','Carrot','Cabbage'],['pediatric-friendly','calorie-dense','bland-soft','high-calcium'],['dairy','gluten'])];
+const PERSONAS=[
+{key:'maria',name:'Nanay Maria',age:38,sex:'Female',height:155,weight:58,household:4,budget:180,tags:['high-iron','pediatric-friendly','budget-stretch'],al:['no-shellfish'],verified:'Resident',doctor:'Dr. Elena Reyes'},
+{key:'jun',name:'Kuya Jun',age:54,sex:'Male',height:168,weight:74,household:1,budget:120,tags:['low-sodium','low-sugar','low-fat'],al:[],verified:'PWD/Senior',doctor:'Dr. Elena Reyes'}];
+const TYPES=['Breakfast','Lunch','Dinner'];
+const php=n=>'₱'+Math.round(n).toLocaleString();
+const bmi=p=>p.weight/Math.pow(p.height/100,2);
+function options(p,type){
+ const safe=MEALS.filter(m=>m.mealType===type&&!p.al.some(a=>m.allergens.includes(a.slice(3))));
+ const valid=safe.filter(m=>p.tags.every(t=>m.guardrailTags.includes(t))).sort((a,b)=>a.costPerServingPhp-b.costPerServingPhp);
+ if(valid.length)return{list:valid,exact:true};
+ const sc=m=>p.tags.filter(t=>m.guardrailTags.includes(t)).length;
+ return{list:safe.sort((a,b)=>sc(b)-sc(a)||a.costPerServingPhp-b.costPerServingPhp).slice(0,3),exact:false};
+}
+function Logo({s=36,dark}){return <svg width={s} height={s} viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill={dark?'#fff':G}/><circle cx="21" cy="20" r="10" fill="none" stroke={dark?G:'#fff'} strokeWidth="3"/><path d="M9 8v8a3 3 0 0 0 3 3v13M7 8v7M11 8v7" stroke={dark?G:'#fff'} strokeWidth="2" fill="none" strokeLinecap="round"/></svg>}
+const Btn=({children,onClick,alt,className=''})=><button onClick={onClick} className={`rounded-xl px-4 py-3 font-semibold text-base ${alt?'bg-white text-[#164A32] border border-[#164A32]/30':'bg-gradient-to-r from-[#164A32] to-[#1B6B4A] text-white'} ${className}`}>{children}</button>;
+const Card=({children,className=''})=><div className={`bg-white rounded-2xl border border-emerald-900/10 shadow-sm p-4 ${className}`}>{children}</div>;
+const Chip=({t,on,onClick,warn})=><button onClick={onClick} className={`px-3 py-1.5 rounded-full text-sm border ${on?(warn?'bg-red-700 text-white border-red-700':'bg-[#164A32] text-white border-[#164A32]'):'bg-white text-[#1A201C] border-emerald-900/20'}`}>{t}</button>;
+function Tags({p,setP}){
+ const tog=(k,t)=>setP({...p,[k]:p[k].includes(t)?p[k].filter(x=>x!==t):[...p[k],t]});
+ const grp=(title,arr,k,warn)=><div className="mb-3"><div className="text-sm font-semibold text-[#164A32] mb-1.5">{title}</div><div className="flex flex-wrap gap-1.5">{arr.map(t=><Chip key={t} t={t} warn={warn} on={p[k].includes(t)} onClick={()=>tog(k,t)}/>)}</div></div>;
+ return <div>{grp('Restrictive',RESTR,'tags')}{grp('Enrichment',ENR,'tags')}{grp('Life-stage / context',LIFE,'tags')}{grp('Allergen exclusions (hard filter)',ALL,'al',true)}</div>;
+}
+/* ---------- Onboarding ---------- */
+function Onboarding({p,setP,go,link,setLink,start}){
+ const [s,setS]=useState(start||0);
+ const [cam,setCam]=useState(0);const [perm,setPerm]=useState(false);
+ const [code,setCode]=useState('');const [bad,setBad]=useState(false);
+ useEffect(()=>{if(s===4)setS(5)},[s]);
+ useEffect(()=>{if(cam===1){const t=setTimeout(()=>setCam(2),1800);return()=>clearTimeout(t)}},[cam]);
+ const slides=[['A healthy future is a tap away.','📱'],['Make informed decisions about your food.','🥗'],['Affordable Care. Dietitian Backed.','🩺']];
+ const top=<div className="flex justify-between items-center text-sm text-[#164A32] font-semibold mb-3"><button onClick={()=>setS(s===5?3:Math.max(0,s-1))}>‹ Back</button><Logo s={28}/><button onClick={()=>setS(4)}>Skip</button></div>;
+ let body;
+ if(s===0)body=<div className="min-h-[460px] flex flex-col items-center justify-center gap-3"><Logo s={96}/><div className="text-2xl font-extrabold tracking-widest text-[#1B6B4A]">PLATEWISE</div><Btn className="mt-6" onClick={()=>setS(1)}>Get started</Btn></div>;
+ else if(s<=3){const[t,e]=slides[s-1];body=<div className="min-h-[460px] flex flex-col">{top}<h2 className="text-2xl font-bold text-center mt-4">{t}</h2><div className="flex-1 grid place-items-center text-8xl">{e}</div><div className="flex flex-col gap-2"><Btn onClick={()=>setS(4)}>Create an account</Btn><Btn alt onClick={()=>setS(4)}>Login</Btn><div className="flex justify-center gap-1.5 pt-1">{[1,2,3].map(i=><span key={i} className={`h-2 rounded-full ${i===s?'w-5 bg-[#164A32]':'w-2 bg-emerald-200'}`}/>)}</div><button className="text-sm text-[#164A32]" onClick={()=>setS(s%3+1)}>Next slide →</button></div></div>}
+ else if(s===4)body=<div>{top}<h2 className="text-2xl font-bold mb-3">Create an account</h2>{['Email address','Password','Confirm password'].map((l,i)=><label key={l} className="block mb-3 text-sm font-medium text-[#164A32]">{l}<input type={i?'password':'text'} defaultValue={i?'••••••••':p.key+'@platewise.ph'} className="mt-1 w-full border border-emerald-900/20 rounded-xl px-3 py-3 text-base text-[#1A201C]"/></label>)}<Btn alt className="w-full mb-2">G &nbsp;Sign in with Google</Btn><Btn className="w-full mb-2" onClick={()=>setS(5)}>Create an account</Btn><Btn alt className="w-full" onClick={()=>setS(5)}>Login to my account</Btn></div>;
+ else if(s===5)body=<div>{top}<h2 className="text-2xl font-bold">Identity verification</h2><p className="text-gray-600 mb-4">Verify your ID so we can confirm you live in Madridejos and apply discounts.</p>{[['Scan ID','Citizen / resident ID','Resident'],['Scan PWD / Senior Citizen Card','For 20% discount & subsidy eligibility','PWD/Senior']].map(([a,b,v])=><button key={a} onClick={()=>{setP({...p,verified:v});setCam(0);setS(6)}} className={`w-full text-left rounded-xl border p-4 mb-3 ${p.verified===v?'border-[#164A32] bg-emerald-50':'border-emerald-900/20'}`}>📷 <b>{a}</b><div className="text-sm text-gray-600">{b}</div></button>)}</div>;
+ else if(s===6)body=<div>{top}{cam===0&&<><h2 className="text-xl font-bold text-center">Place your ID card inside the frame and take a photo</h2><div className="my-4 h-52 rounded-2xl bg-[#1A201C] grid place-items-center"><div className="w-48 h-30 h-32 border-4 border-dashed border-emerald-300 rounded-xl grid place-items-center text-emerald-200">ID frame</div></div><Btn className="w-full mb-2" onClick={()=>setCam(1)}>Take photo</Btn><Btn alt className="w-full">Upload from gallery</Btn></>}
+ {cam===1&&<div className="py-20 text-center"><div className="text-5xl animate-pulse">🪪</div><b className="block mt-3">Hold on a sec…</b><span className="text-gray-600">We’re verifying and matching your identity.</span></div>}
+ {cam===2&&<div className="py-12 text-center"><div className="text-5xl">✅</div><b className="block mt-3 text-xl">Successfully verified</b><span className="text-gray-600 block mb-5">{p.verified==='Resident'?'Resident ID confirmed.':'PWD / Senior discount eligibility confirmed.'}</span><Btn className="w-full" onClick={()=>setS(7)}>Continue</Btn></div>}</div>;
+ else if(s===7)body=<div>{top}<h2 className="text-2xl font-bold mb-3">Confirm your location</h2><div className="h-44 rounded-2xl bg-gradient-to-br from-emerald-100 to-sky-100 grid place-items-center text-5xl">📍</div><div className="mt-3 font-semibold">Madridejos, Bantayan Island, Cebu</div><div className="text-sm text-emerald-800 mb-3">{perm?'✓ Inside kitchen delivery zone':'Allow location to check delivery zone'}</div><label className="flex items-center justify-between border border-emerald-900/20 rounded-xl p-3 mb-3">Allow location access<input type="checkbox" className="w-6 h-6" checked={perm} onChange={e=>setPerm(e.target.checked)}/></label><Btn className="w-full" onClick={()=>setS(8)}>Accept location</Btn></div>;
+ else body=<div>{top}<h2 className="text-2xl font-bold mb-1">Health & guardrails</h2><div className="grid grid-cols-2 gap-2 mb-2">{[['Age','age'],['Height (cm)','height'],['Weight (kg)','weight']].map(([l,k])=><label key={k} className="text-xs font-semibold text-[#164A32]">{l}<input type="number" value={p[k]} onChange={e=>setP({...p,[k]:+e.target.value})} className="mt-1 w-full border border-emerald-900/20 rounded-lg px-2 py-2 text-base text-[#1A201C]"/></label>)}<label className="text-xs font-semibold text-[#164A32]">Sex<select value={p.sex} onChange={e=>setP({...p,sex:e.target.value})} className="mt-1 w-full border border-emerald-900/20 rounded-lg px-2 py-2 text-base"><option>Female</option><option>Male</option></select></label></div><p className="text-sm text-gray-600 mb-3">BMI {bmi(p).toFixed(1)} (self-reported, your doctor can update)</p><label className="text-sm font-semibold text-[#164A32]">Household size: {p.household}<input type="range" min="1" max="8" value={p.household} onChange={e=>setP({...p,household:+e.target.value})} className="w-full"/></label><label className="text-sm font-semibold text-[#164A32] block mb-3">Daily budget per person: {php(p.budget)}<input type="range" min="80" max="400" step="10" value={p.budget} onChange={e=>setP({...p,budget:+e.target.value})} className="w-full"/></label><div className="mb-3"><div className="text-sm font-semibold text-[#164A32] mb-1.5">Allergies (self-reported, your doctor verifies)</div><div className="flex flex-wrap gap-1.5">{ALL.map(a=><Chip key={a} t={a} warn on={p.al.includes(a)} onClick={()=>setP({...p,al:p.al.includes(a)?p.al.filter(x=>x!==a):[...p.al,a]})}/>)}</div></div>
+{link==='linked'?<ReadTags p={p}/>:<div className="p-3 rounded-xl border border-emerald-200 bg-emerald-50 mb-3 text-sm">{link==='none'&&<><div className="font-semibold text-[#164A32] mb-1">🩺 Link your doctor</div><p className="mb-2">Guardrails are set by your doctor, not by you. Enter your doctor’s Platewise code.</p><input value={code} onChange={e=>{setCode(e.target.value);setBad(false)}} placeholder="Doctor code (demo: PW-REYES)" className="w-full border border-emerald-900/20 rounded-xl px-3 py-2.5 text-base mb-2 text-[#1A201C]"/>{bad&&<p className="text-red-800 mb-2">Code not found. Try PW-REYES.</p>}<Btn className="w-full" onClick={()=>{if(code.trim().toUpperCase()==='PW-REYES'){setP({...p,doctor:'Dr. Elena Reyes'});setLink('requested')}else setBad(true)}}>Send link request</Btn></>}{link==='requested'&&<p>⏳ Request sent to <b>{p.doctor}</b>. Waiting for them to accept and set your guardrails.</p>}</div>}{link!=='none'&&<Btn className="w-full mt-2" onClick={()=>go('plan')}>Continue</Btn>}</div>;
+ return <div className="flex flex-col items-center gap-4"><div className="w-full grid lg:grid-cols-2 rounded-3xl overflow-hidden border border-emerald-900/10 bg-white shadow-sm min-h-[600px]"><Brand/><div className="p-6 sm:p-10 flex flex-col justify-center"><div className="w-full max-w-md mx-auto">{body}</div></div></div>
+ <div className="flex flex-wrap justify-center gap-1.5 mt-4 max-w-md">{['Splash','Slides','Account','ID','Scan','Location','Health'].map((l,i)=>{const t=[0,1,4,5,6,7,8][i];return <Chip key={l} t={l} on={s===t||(i===1&&s>0&&s<4)} onClick={()=>setS(t)}/>})}</div></div>;
+}
+/* ---------- Meal plan ---------- */
+function Plan({p,setP,picks,setPicks,eaten,setEaten,chosen,total,ex,status,setStatus}){
+ const [mode,setMode]=useState('self'),[tier,setTier]=useState('ld'),[fund,setFund]=useState('self'),[act,setAct]=useState(false),[st,setSt]=useState(0);
+ useEffect(()=>{if(act&&st<2){const t=setTimeout(()=>setSt(st+1),3000);return()=>clearTimeout(t)}},[act,st]);
+ const tm=tier==='full'?TYPES:['Lunch','Dinner'];
+ const base=tm.reduce((a,t)=>a+chosen[t].costPerServingPhp,0)*p.household*30;
+ const gross=base/0.62,disc=p.verified==='PWD/Senior'?gross*0.2:0,net=gross-disc,spons=fund==='subsidy'?net*0.6:0,pay=net-spons;
+ const pp=total/p.household,over=pp-p.budget,bm=bmi(p);
+ return <div className="space-y-4">
+ <Card><div className="flex flex-wrap gap-2 items-center mb-2"><span className="px-3 py-1 rounded-full bg-emerald-100 text-[#164A32] text-sm font-semibold">✓ Verified {p.verified==='Resident'?'Resident':'PWD / Senior'}</span><span className="text-sm">Age {p.age} · BMI {bm.toFixed(1)} · Household {p.household}</span></div>
+ <div className="flex flex-wrap gap-1.5 mb-3">{p.tags.map(t=><span key={t} className="text-xs px-2 py-1 rounded-full bg-emerald-50 text-[#164A32] border border-emerald-200">{t}</span>)}{p.al.map(t=><span key={t} className="text-xs px-2 py-1 rounded-full bg-red-50 text-red-800 border border-red-200">{t}</span>)}</div>
+ <label className="font-semibold text-[#164A32]">Daily food budget per person: {php(p.budget)}<input type="range" min="80" max="400" step="10" value={p.budget} onChange={e=>setP({...p,budget:+e.target.value})} className="w-full"/></label>
+ <div className="h-3 rounded-full bg-emerald-100 overflow-hidden"><div className={`h-full ${over>0?'bg-amber-500':'bg-[#1B6B4A]'}`} style={{width:Math.min(100,pp/p.budget*100)+'%'}}/></div>
+ <div className="mt-1 text-base">Per person <b>{php(pp)}</b> / {php(p.budget)} per day · household of {p.household}: <b>{php(total)}</b>/day</div>
+ {over>0?<div className="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-sm">⚠ This is the cheapest compliant plan and it is <b>{php(over)}</b> per person over budget. Raise the budget, loosen a guardrail, or apply for a Social Sponsor Subsidy below.</div>:<div className="mt-2 p-3 rounded-xl bg-emerald-50 text-sm">✓ Within budget — {php(-over)} per person to spare ({php(-over*p.household)} across the household).</div>}
+ {!ex&&<div className="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-sm">Some meals below are <b>closest matches</b>: no meal satisfies every active guardrail with your allergen filters. Try removing one tag.</div>}</Card>
+ <Banner status={status} p={p} setStatus={setStatus}/><div className="grid md:grid-cols-3 gap-4">{TYPES.map(t=>{const m=chosen[t],o=options(p,t),ok=eaten[t];return <Card key={t} className={ok?'ring-2 ring-[#1B6B4A]':''}>
+ <div className="flex justify-between text-sm"><b className="text-[#1B6B4A] uppercase tracking-wide">{t}</b><span className={o.exact?'text-emerald-700':'text-amber-700'}>{o.exact?`${o.list.length} valid`:'closest match'}</span></div>
+ <h3 className="text-xl font-bold mt-1">{m.name}</h3><p className="text-sm text-gray-600">{m.ingredients.join(' · ')}</p>
+ <div className="mt-2 text-lg font-bold">{php(m.costPerServingPhp)}<span className="text-sm font-normal text-gray-600"> /serving · {php(m.costPerServingPhp*p.household)} for {p.household}</span></div>
+ <div className="grid grid-cols-5 gap-1 my-3 text-center text-xs">{[['Cal',m.calories],['Prot',m.protein_g+'g'],['Na',m.sodium_mg],['Sugar',m.sugar_g+'g'],['Iron',m.iron_mg]].map(([a,b])=><div key={a} className="bg-[#F7F9F8] rounded-lg py-1.5"><b className="block text-sm">{b}</b>{a}</div>)}</div>
+ <div className="flex flex-wrap gap-1 mb-3">{m.guardrailTags.map(g=><span key={g} className={`text-[11px] px-1.5 py-0.5 rounded-full ${p.tags.includes(g)?'bg-[#164A32] text-white':'bg-emerald-50 text-emerald-900'}`}>{g}</span>)}{m.allergens.map(g=><span key={g} className="text-[11px] px-1.5 py-0.5 rounded-full bg-red-50 text-red-800">contains {g}</span>)}</div>
+ <div className="flex gap-2"><Btn alt className="flex-1 !px-2" onClick={()=>setPicks({...picks,[t]:picks[t]+1})}>⟳ Swap Meal</Btn><Btn className={`flex-1 !px-2 ${status==='approved'?'':'opacity-50'}`} onClick={()=>status==='approved'&&setEaten({...eaten,[t]:!ok})}>{ok?'✓ Eaten':status==='approved'?'Mark as Eaten':'🔒 Awaiting approval'}</Btn></div>
+ {o.list.length===1&&<p className="text-xs text-gray-600 mt-2">Only one meal meets all your guardrails for {t.toLowerCase()}.</p>}</Card>})}</div>
+ <Card><h3 className="text-xl font-bold mb-3">Monthly Meal Subscription & Delivery</h3>
+ <div className="flex flex-wrap gap-2 mb-3"><Chip t="Self-Prep Mode (Free)" on={mode==='self'} onClick={()=>{setMode('self');setAct(false);setSt(0)}}/><Chip t="Monthly Delivery Subscription" on={mode==='del'} onClick={()=>setMode('del')}/></div>
+ {mode==='self'?<p className="text-gray-700">Cook at home using the daily plan above and local market ingredients. Free, with guardrail checks included.</p>:<div>
+ <div className="grid sm:grid-cols-2 gap-3 mb-3"><div><div className="text-sm font-semibold mb-1.5">Plan tier</div><div className="flex gap-2 flex-wrap"><Chip t="Lunch & Dinner" on={tier==='ld'} onClick={()=>setTier('ld')}/><Chip t="Full 3-Meal Daily" on={tier==='full'} onClick={()=>setTier('full')}/></div></div>
+ <div><div className="text-sm font-semibold mb-1.5">Funding</div><div className="flex gap-2 flex-wrap"><Chip t="Self-Paid" on={fund==='self'} onClick={()=>setFund('self')}/><Chip t="Social Sponsor Subsidy" on={fund==='subsidy'} onClick={()=>setFund('subsidy')}/></div></div></div>
+ <div className="text-sm space-y-1 mb-3"><div className="flex justify-between"><span>Full monthly price (30 days)</span><b>{php(gross)}</b></div>{disc>0&&<div className="flex justify-between text-emerald-800"><span>PWD / Senior 20% discount</span><b>−{php(disc)}</b></div>}{spons>0&&<div className="flex justify-between text-emerald-800"><span>Sponsor covers 60%</span><b>−{php(spons)}</b></div>}<div className="flex justify-between text-lg border-t pt-1"><span>You pay / month</span><b>{php(pay)}</b></div>{fund==='subsidy'&&p.verified!=='PWD/Senior'&&<div className="text-xs text-gray-600">Subsidy review is based on your verified resident ID and household size.</div>}</div>
+ <div className="text-sm font-semibold mb-1">Where your money goes</div>
+ {[['Local Madridejos ingredients',62],['Kitchen prep & packaging',22],['Local delivery',16]].map(([l,v])=><div key={l} className="mb-1.5"><div className="flex justify-between text-sm"><span>{l}</span><span>{v}% · {php(gross*v/100)}</span></div><div className="h-2.5 bg-emerald-100 rounded-full"><div className="h-full bg-[#1B6B4A] rounded-full" style={{width:v+'%'}}/></div></div>)}
+ <Btn className={`mt-3 w-full sm:w-auto ${status==='approved'?'':'opacity-50'}`} onClick={()=>{if(status==='approved'){setAct(true);setSt(0)}}}>{act?'Subscription active ✓':status==='approved'?'Activate Subscription':'🔒 Needs doctor approval'}</Btn>
+ {act&&<div className="mt-4 p-3 rounded-xl bg-[#F7F9F8]"><b>Delivery tracker</b><div className="flex mt-2">{['Preparing in Kitchen','Out for Delivery','Delivered'].map((l,i)=><div key={l} className="flex-1 text-center text-sm"><div className={`mx-auto w-9 h-9 rounded-full grid place-items-center ${i<=st?'bg-[#164A32] text-white':'bg-emerald-100'}`}>{i<=st?'✓':i+1}</div><div className={i===st?'font-bold':''}>{l}</div></div>)}</div></div>}</div>}</Card></div>;
+}
+/* ---------- Doctor ---------- */
+function Doctor({p,setP,chosen,eaten,total,status,setStatus}){
+ const [modal,setModal]=useState(false);
+ const n=TYPES.filter(t=>eaten[t]).length;
+ const sum=(f,only)=>TYPES.filter(t=>!only||eaten[t]).reduce((a,t)=>a+chosen[t][f],0);
+ const fld=(l,k,type='number')=><label className="text-sm font-semibold text-[#164A32]">{l}<input type={type} value={p[k]} onChange={e=>setP({...p,[k]:type==='number'?+e.target.value:e.target.value})} className="mt-1 w-full border border-emerald-900/20 rounded-xl px-3 py-2.5 text-base text-[#1A201C]"/></label>;
+ const rows=[['Calories','calories',''],['Protein','protein_g',' g'],['Sodium','sodium_mg',' mg'],['Sugar','sugar_g',' g'],['Iron','iron_mg',' mg']];
+ return <div className="grid lg:grid-cols-2 gap-4">
+ <Card><h3 className="text-xl font-bold mb-3">Patient: {p.name}</h3><div className="grid grid-cols-2 gap-3 mb-4">{fld('Age','age')}<label className="text-sm font-semibold text-[#164A32]">Sex<select value={p.sex} onChange={e=>setP({...p,sex:e.target.value})} className="mt-1 w-full border border-emerald-900/20 rounded-xl px-3 py-2.5 text-base"><option>Female</option><option>Male</option></select></label>{fld('Height (cm)','height')}{fld('Weight (kg)','weight')}</div><div className="mb-3 text-sm">BMI <b>{bmi(p).toFixed(1)}</b></div><Tags p={p} setP={setP}/></Card>
+ <div className="space-y-4 order-first lg:order-none"><Approval p={p} chosen={chosen} total={total} status={status} setStatus={setStatus}/><Card><div className="flex justify-between items-end"><div><div className="text-sm text-gray-600">Adherence today</div><div className="text-4xl font-extrabold text-[#164A32]">{Math.round(n/3*100)}%</div></div><div className="text-sm">{n}/3 meals marked eaten</div></div><div className="h-3 rounded-full bg-emerald-100 mt-2"><div className="h-full bg-[#1B6B4A] rounded-full" style={{width:n/3*100+'%'}}/></div></Card>
+ <Card><h3 className="font-bold mb-2">Daily nutrition totals</h3><table className="w-full text-sm"><thead><tr className="text-left text-gray-600"><th>Nutrient</th><th>Planned</th><th>Eaten</th></tr></thead><tbody>{rows.map(([l,f,u])=><tr key={f} className="border-t"><td className="py-1.5">{l}</td><td>{+sum(f).toFixed(1)}{u}</td><td>{+sum(f,1).toFixed(1)}{u}</td></tr>)}</tbody></table><Btn className="mt-3" onClick={()=>setModal(true)}>Clinic Summary Preview</Btn></Card>
+ <p className="text-sm italic text-gray-700 p-3 bg-emerald-50 rounded-xl">Platewise supports dietary planning using clinician-selected guardrails and DOST-FNRI reference benchmarks; it does not replace clinical diagnosis.</p></div>
+ {modal&&<div className="fixed inset-0 bg-black/50 grid place-items-center p-4 z-50" onClick={()=>setModal(false)}><div className="bg-white rounded-2xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto" onClick={e=>e.stopPropagation()}><div className="flex items-center gap-2 mb-3"><Logo s={30}/><b className="text-lg">Clinic Summary</b></div>
+ <p><b>{p.name}</b> · {p.sex}, {p.age} · {p.height} cm / {p.weight} kg · BMI {bmi(p).toFixed(1)} · Madridejos, Cebu · {p.verified}</p>
+ <p className="mt-2"><b>Guardrails:</b> {p.tags.join(', ')||'none'}</p><p><b>Allergen exclusions:</b> {p.al.join(', ')||'none'}</p>
+ <p className="mt-2"><b>Adherence:</b> {Math.round(n/3*100)}% ({n}/3 meals)</p>
+ <ul className="mt-2 text-sm list-disc ml-5">{TYPES.map(t=><li key={t}>{t}: {chosen[t].name} — {eaten[t]?'eaten':'pending'}</li>)}</ul>
+ <p className="mt-2 text-sm">Planned: {sum('calories')} kcal · {sum('protein_g')} g protein · {sum('sodium_mg')} mg sodium · {sum('sugar_g')} g sugar · {sum('iron_mg').toFixed(1)} mg iron. Household food cost {php(total)}/day.</p>
+ <p className="mt-3 text-xs italic text-gray-600">Dietary planning support only; not a clinical diagnosis.</p><Btn className="mt-4" onClick={()=>setModal(false)}>Close</Btn></div></div>}</div>;
+}
+/* ---------- Impact ---------- */
+function Impact(){
+ const [fam,setFam]=useState(10);
+ const meals=fam*144,fund=meals*38/0.62;
+ const alloc=[['Ingredients (local)',560],['Kitchen prep',220],['Delivery',140],['Transparent operations',80]];
+ return <div className="space-y-4"><div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{[['Subsidized meals delivered','12,480'],['Active subscribers','312'],['Avg cost per meal','₱38'],['Local sourcing share','86%']].map(([l,v])=><Card key={l}><div className="text-3xl font-extrabold text-[#164A32]">{v}</div><div className="text-sm text-gray-600">{l}</div></Card>)}</div>
+ <div className="grid lg:grid-cols-2 gap-4"><Card><h3 className="text-xl font-bold mb-3">Where every ₱1,000 goes</h3>{alloc.map(([l,v])=><div key={l} className="mb-3"><div className="flex justify-between"><span>{l}</span><b>₱{v}</b></div><div className="h-4 bg-emerald-100 rounded-full"><div className="h-full rounded-full bg-gradient-to-r from-[#164A32] to-[#1B6B4A]" style={{width:v/10+'%'}}/></div></div>)}<p className="text-xs text-gray-600">Illustrative prototype figures.</p></Card>
+ <Card><h3 className="text-xl font-bold mb-2">Sponsor a Family</h3><label className="font-semibold text-[#164A32]">Families sponsored: {fam}<input type="range" min="1" max="100" value={fam} onChange={e=>setFam(+e.target.value)} className="w-full"/></label>
+ <div className="grid grid-cols-2 gap-3 mt-3">{[['Meals funded / month',meals.toLocaleString()],['Monthly sponsorship',php(fund)],['To local farmers & fishers',php(fund*0.56)],['People fed',fam*4]].map(([l,v])=><div key={l} className="bg-[#F7F9F8] rounded-xl p-3"><div className="text-2xl font-extrabold text-[#164A32]">{v}</div><div className="text-sm text-gray-600">{l}</div></div>)}</div><p className="text-sm mt-3">Assumes a household of 4, two meals a day for 30 days, with the sponsor covering 60% of the cost.</p></Card></div></div>;
+}
+function ReadTags({p}){return <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 mb-3 text-sm"><div className="font-semibold text-[#164A32] mb-1.5">🩺 Set by {p.doctor}</div><div className="flex flex-wrap gap-1.5">{p.tags.map(t=><span key={t} className="text-xs px-2 py-1 rounded-full bg-[#164A32] text-white">{t}</span>)}{p.al.map(t=><span key={t} className="text-xs px-2 py-1 rounded-full bg-red-50 text-red-800 border border-red-200">{t}</span>)}{!p.tags.length&&!p.al.length&&<span>No guardrails prescribed yet</span>}</div><div className="mt-1.5 text-gray-600">Only your doctor can change these.</div></div>}
+function Banner({status,p,setStatus}){
+ const m={pending:['⏳','Awaiting doctor approval',p.doctor+' is reviewing your plan. You can preview it now. Meal logging and delivery unlock once it is approved.','bg-amber-50 border-amber-300'],approved:['✅','Approved by '+p.doctor,'Your plan follows your doctor’s guardrails. Swapping a meal sends it back for re-approval.','bg-emerald-50 border-emerald-200'],changes:['↩️','Doctor requested changes',p.doctor+' asked for changes. Swap a meal or adjust your budget, then resubmit.','bg-red-50 border-red-200']}[status];
+ return <div className={`p-4 rounded-2xl border ${m[3]}`}><b>{m[0]} {m[1]}</b><p className="text-sm mt-1">{m[2]}</p>{status==='changes'&&<Btn className="mt-2" onClick={()=>setStatus('pending')}>Resubmit for approval</Btn>}</div>}
+function Approval({p,chosen,total,status,setStatus}){
+ const ok=TYPES.every(t=>options(p,t).exact);
+ const label={pending:'Pending your approval',approved:'Approved',changes:'Changes requested'}[status];
+ return <Card><div className="flex justify-between items-center mb-2"><h3 className="font-bold">Meal plan approval</h3><span className={`text-xs px-2 py-1 rounded-full ${status==='approved'?'bg-emerald-100 text-emerald-900':'bg-amber-50 text-amber-800 border border-amber-300'}`}>{label}</span></div>
+ <ul className="text-sm space-y-1 mb-2">{TYPES.map(t=><li key={t}><b>{t}:</b> {chosen[t].name} · {php(chosen[t].costPerServingPhp)}</li>)}</ul>
+ <p className="text-xs text-gray-600 mb-3">{ok?'All meals satisfy the guardrails you set.':'⚠ No meal fully matches every guardrail for some slots, so only closest matches are shown. Loosen a guardrail, or approve these closest matches at your discretion.'} Household cost {php(total)}/day. Changing a guardrail or biometric sends the plan back to pending.</p>
+ <div className="flex gap-2"><Btn className="flex-1" onClick={()=>setStatus('approved')}>{ok?'✓ Approve plan':'✓ Approve closest matches'}</Btn><Btn alt className="flex-1" onClick={()=>setStatus('changes')}>Request changes</Btn></div></Card>}
+function Brand(){return <div className="hidden lg:flex flex-col justify-center items-start p-12 text-white bg-gradient-to-br from-[#164A32] to-[#1B6B4A]"><Logo s={72} dark/><div className="mt-5 text-4xl font-extrabold tracking-widest">PLATEWISE</div><p className="mt-3 text-xl">Affordable Care. Dietitian & Guardrail Backed.</p><ul className="mt-8 space-y-3 text-lg"><li>🩺 Doctor-set guardrails</li><li>🥗 Affordable Filipino & Visayan meals</li><li>🚚 Local delivery in Madridejos, Cebu</li></ul></div>}
+function Login({p,pick,login,list}){
+ const roles=[['patient','🧑','Patient / Resident','Meal plans & delivery'],['doctor','🩺','Doctor / Clinician','Prescribe guardrails'],['sponsor','🤝','Social Enterprise / Sponsor','Impact & finances']];
+ const [r,setR]=useState('patient');const [nm,setNm]=useState('');
+ const em={patient:p.key+'@platewise.ph',doctor:'dr.reyes@clinic.ph',sponsor:'impact@platewise.ph'};
+ return <div className="grid lg:grid-cols-2 rounded-3xl overflow-hidden border border-emerald-900/10 bg-white shadow-sm min-h-[600px]"><Brand/><div className="p-6 sm:p-10 flex flex-col justify-center"><div className="w-full max-w-md mx-auto">
+ <div className="flex flex-col items-center mb-4 lg:hidden"><Logo s={64}/><div className="mt-2 text-2xl font-extrabold tracking-widest text-[#1B6B4A]">PLATEWISE</div><div className="text-sm text-gray-600 text-center">Affordable Care. Dietitian & Guardrail Backed.</div></div>
+ <div className="text-sm font-semibold text-[#164A32] mb-2">Log in as</div>
+ {roles.map(([k,e,t,d])=><button key={k} onClick={()=>setR(k)} className={`w-full text-left rounded-xl border p-3 mb-2 ${r===k?'border-[#164A32] bg-emerald-50':'border-emerald-900/20'}`}>{e} <b>{t}</b><div className="text-sm text-gray-600">{d}</div></button>)}
+ {r==='patient'&&<div className="flex flex-wrap gap-1.5 my-2">{list.map(x=><Chip key={x.key} t={x.name} on={p.key===x.key} onClick={()=>pick(x)}/>)}</div>}
+ {r==='patient'&&<label className="block text-sm font-medium text-[#164A32] my-2">Full name (new accounts only)<input value={nm} onChange={e=>setNm(e.target.value)} placeholder="e.g. Juan Dela Cruz" className="mt-1 w-full border border-emerald-900/20 rounded-xl px-3 py-3 text-base text-[#1A201C]"/></label>}<label className="block text-sm font-medium text-[#164A32] my-2">Email address<input key={r+p.key} defaultValue={em[r]} className="mt-1 w-full border border-emerald-900/20 rounded-xl px-3 py-3 text-base text-[#1A201C]"/></label>
+ <label className="block text-sm font-medium text-[#164A32] mb-3">Password<input type="password" defaultValue="••••••••" className="mt-1 w-full border border-emerald-900/20 rounded-xl px-3 py-3 text-base text-[#1A201C]"/></label>
+ <Btn className="w-full mb-2" onClick={()=>login(r)}>Login</Btn>
+ {r==='patient'&&<Btn alt className="w-full" onClick={()=>login('patient',true,nm)}>Create an account</Btn>}
+ <p className="text-xs text-center text-gray-600 mt-3">Prototype: no real sign-in. Pick a role to continue.</p></div></div></div>;
+}
+function Dashboard({profiles,lnk,appr,eatenAll,picksAll,open}){
+ const list=Object.values(profiles).filter(x=>lnk[x.key]!=='none');
+ const linked=list.filter(x=>lnk[x.key]==='linked'),reqs=list.filter(x=>lnk[x.key]==='requested');
+ const adh=x=>Math.round(TYPES.filter(t=>eatenAll[x.key][t]).length/3*100);
+ const cost=x=>TYPES.reduce((a,t)=>{const o=options(x,t);return a+o.list[picksAll[x.key][t]%o.list.length].costPerServingPhp},0)*x.household;
+ const pend=linked.filter(x=>appr[x.key]==='pending');
+ const avg=linked.length?Math.round(linked.reduce((a,x)=>a+adh(x),0)/linked.length):0;
+ const chip={pending:['Pending approval','bg-amber-50 text-amber-800 border border-amber-300'],approved:['Approved','bg-emerald-100 text-emerald-900'],changes:['Changes requested','bg-red-50 text-red-800 border border-red-200']};
+ return <div className="space-y-4">
+ <div><h2 className="text-2xl font-bold">Good day, Dr. Elena Reyes</h2><p className="text-gray-600">Madridejos Rural Health Unit · Patient dashboard</p></div>
+ <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{[['Linked patients',linked.length],['New link requests',reqs.length],['Plans awaiting approval',pend.length],['Avg adherence today',avg+'%']].map(([l,v])=><Card key={l}><div className="text-3xl font-extrabold text-[#164A32]">{v}</div><div className="text-sm text-gray-600">{l}</div></Card>)}</div>
+ {(reqs.length>0||pend.length>0)&&<Card><h3 className="font-bold mb-2">Needs your attention</h3><div className="space-y-2">{reqs.map(x=><div key={x.key} className="flex flex-wrap items-center gap-2 justify-between p-3 rounded-xl bg-amber-50 border border-amber-300"><span>📩 <b>{x.name}</b> requested to link with you</span><Btn className="!py-2" onClick={()=>open(x.key)}>Review request</Btn></div>)}{pend.map(x=><div key={x.key} className="flex flex-wrap items-center gap-2 justify-between p-3 rounded-xl bg-amber-50 border border-amber-300"><span>⏳ <b>{x.name}</b>’s meal plan is waiting for approval</span><Btn className="!py-2" onClick={()=>open(x.key)}>Review plan</Btn></div>)}</div></Card>}
+ <Card><h3 className="font-bold mb-3">My patients</h3>{!linked.length&&<p className="text-gray-600">No linked patients yet.</p>}<div className="space-y-3">{linked.map(x=>{const c=chip[appr[x.key]];return <div key={x.key} className="p-3 rounded-xl border border-emerald-900/10 bg-[#F7F9F8]"><div className="flex flex-wrap items-center justify-between gap-2"><div><b className="text-lg">{x.name}</b><div className="text-sm text-gray-600">{x.sex}, {x.age} · BMI {bmi(x).toFixed(1)} · Household {x.household} · {x.verified==='Resident'?'Resident':'PWD / Senior'}</div></div><span className={`text-xs px-2 py-1 rounded-full ${c[1]}`}>{c[0]}</span></div>
+ <div className="flex flex-wrap gap-1 my-2">{x.tags.map(t=><span key={t} className="text-xs px-2 py-0.5 rounded-full bg-[#164A32] text-white">{t}</span>)}{x.al.map(t=><span key={t} className="text-xs px-2 py-0.5 rounded-full bg-red-50 text-red-800 border border-red-200">{t}</span>)}{!x.tags.length&&!x.al.length&&<span className="text-xs text-gray-600">No guardrails set yet</span>}</div>
+ <div className="flex flex-wrap items-center gap-3"><div className="flex-1 min-w-[140px]"><div className="text-xs text-gray-600">Adherence today: {adh(x)}%</div><div className="h-2.5 rounded-full bg-emerald-100"><div className="h-full rounded-full bg-[#1B6B4A]" style={{width:adh(x)+'%'}}/></div></div><div className="text-sm">Plan cost <b>{php(cost(x))}</b>/day</div><Btn alt className="!py-2" onClick={()=>open(x.key)}>Open patient</Btn></div></div>})}</div></Card>
+ <p className="text-xs italic text-gray-600">Platewise supports dietary planning using clinician-selected guardrails and DOST-FNRI reference benchmarks; it does not replace clinical diagnosis.</p></div>}
+const BLANK={key:'new',name:'New Patient',age:30,sex:'Female',height:160,weight:60,household:1,budget:150,tags:[],al:[],verified:'Resident',doctor:null};
+function NoDoctor({p,lk,onLink}){return <Card className="max-w-xl mx-auto text-center py-8"><div className="text-5xl mb-2">🩺</div><h3 className="text-xl font-bold mb-1">{lk==='requested'?'Waiting for '+p.doctor:'Link your doctor first'}</h3><p className="text-gray-600 mb-4">{lk==='requested'?'Once your doctor accepts, they will set your guardrails and approve your meal plan. Your plan appears here after that.':'Platewise meal plans follow guardrails set by your doctor. Link your doctor to get started.'}</p>{lk==='none'&&<Btn onClick={onLink}>Link my doctor</Btn>}</Card>}
+function LinkRequest({p,lk,onAccept,onDecline}){
+ if(lk==='none')return <Card className="max-w-xl mx-auto text-center py-8"><b>No link request from {p.name}.</b><p className="text-sm text-gray-600">Select a linked patient above.</p></Card>;
+ return <Card className="max-w-xl mx-auto"><h3 className="text-xl font-bold mb-2">Patient link request</h3><p><b>{p.name}</b> wants to link with you.</p><p className="text-sm text-gray-600 my-2">{p.sex}, {p.age} yrs · {p.height} cm · {p.weight} kg · BMI {bmi(p).toFixed(1)} · {p.verified==='Resident'?'Verified resident':'Verified PWD / Senior'} · Self-reported allergies: {p.al.join(', ')||'none'}</p><p className="text-sm mb-3">Accepting lets you set their guardrails and approve their meal plan.</p><div className="flex gap-2"><Btn className="flex-1" onClick={onAccept}>Accept patient</Btn><Btn alt className="flex-1" onClick={onDecline}>Decline</Btn></div></Card>}
+/* ---------- App ---------- */
+function App(){
+ const [view,setView]=useState('onboard');
+ const [dark,setDark]=useState(()=>!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
+ useEffect(()=>{document.documentElement.classList.toggle('dark',dark)},[dark]);
+ const [role,setRole]=useState(null);
+ const [phone,setPhone]=useState(false);
+ const [profiles,setProfiles]=useState({maria:PERSONAS[0],jun:PERSONAS[1]});
+ const [pk,setPk]=useState('maria');
+ const [appr,setAppr]=useState({maria:'pending',jun:'pending',new:'pending'});
+ const [done,setDone]=useState({maria:true,jun:true});
+ const [lnk,setLnk]=useState({maria:'linked',jun:'linked',new:'none'});
+ const [picksAll,setPicksAll]=useState({maria:{Breakfast:0,Lunch:0,Dinner:0},jun:{Breakfast:0,Lunch:0,Dinner:0},new:{Breakfast:0,Lunch:0,Dinner:0}});
+ const [eatenAll,setEatenAll]=useState({maria:{},jun:{},new:{}});
+ const p=profiles[pk],picks=picksAll[pk],eaten=eatenAll[pk];
+ const setP=x=>setProfiles(s=>({...s,[pk]:x}));
+ const setPicks=v=>setPicksAll(s=>({...s,[pk]:v}));
+ const setEaten=v=>setEatenAll(s=>({...s,[pk]:v}));
+ 
+ 
+ const chosen={},ex={};let allEx=true;
+ TYPES.forEach(t=>{const o=options(p,t);chosen[t]=o.list[picks[t]%o.list.length];allEx=allEx&&o.exact});
+ const total=TYPES.reduce((a,t)=>a+chosen[t].costPerServingPhp,0)*p.household;
+ const pick=x=>setPk(x.key);
+ const status=appr[pk],setStatus=v=>setAppr(a=>({...a,[pk]:v}));
+ const setPDoc=x=>{setP(x);setStatus('pending')};
+ const setPicksA=v=>{setPicks(v);setStatus('pending')};
+ const tabs=[];
+ const login=(r,fresh,nm)=>{
+ let k=pk;
+ if(fresh){k='new';setProfiles(s=>({...s,new:{...BLANK,name:nm||'New Patient'}}));setPk('new');setLnk(l=>({...l,new:'none'}));setAppr(a=>({...a,new:'pending'}));setDone(d=>({...d,new:false}));setPicksAll(s=>({...s,new:{Breakfast:0,Lunch:0,Dinner:0}}));setEatenAll(s=>({...s,new:{}}))}
+ else if(r==='doctor'&&lnk[pk]==='none'){k='maria';setPk('maria')}
+ setRole(r);setView(r==='patient'?(done[k]&&!fresh?'plan':'onboard'):r==='doctor'?'dash':'impact')};
+ const logout=()=>{setRole(null);setView('onboard')};
+ return <div className={phone?'py-4':''}><div className={phone?'pm mx-auto w-[410px] max-w-full border-[10px] border-[#1A201C] rounded-[40px] overflow-y-auto bg-[#F7F9F8]':'min-h-screen'} style={phone?{height:'min(840px,calc(100vh - 40px))'}:undefined}><header className="bg-white border-b border-emerald-900/10 sticky top-0 z-40"><div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
+ <div className="flex items-center gap-2"><Logo/><div><div className="font-extrabold tracking-widest text-[#164A32] leading-none">PLATEWISE</div><div className="text-xs text-gray-600">Affordable Care. Dietitian & Guardrail Backed.</div></div></div>
+ <div className="ml-auto flex items-center gap-2 text-sm"><button onClick={()=>setDark(!dark)} aria-label="Toggle dark mode" className="px-3 py-1.5 rounded-full border border-emerald-900/20 bg-white">{dark?'☀️':'🌙'}</button><button onClick={()=>setPhone(!phone)} aria-label="Toggle phone view" className="px-3 py-1.5 rounded-full border border-emerald-900/20 bg-white">{phone?'🖥️ Desktop':'📱 Phone'}</button>{role==='doctor'&&view==='doctor'&&<><button onClick={()=>setView('dash')} className="px-3 py-1.5 rounded-full border border-emerald-900/20 bg-white">← Dashboard</button><span className="hidden sm:inline text-gray-600">Patient:</span>{Object.values(profiles).filter(x=>lnk[x.key]!=='none').map(x=><Chip key={x.key} t={x.name+(lnk[x.key]==='requested'?' (new request)':'')} on={p.key===x.key} onClick={()=>pick(x)}/>)}</>}{role&&<button onClick={logout} className="px-3 py-1.5 rounded-full border border-emerald-900/20 bg-white">Log out</button>}</div>
+ <nav className="w-full flex gap-1.5 overflow-x-auto">{tabs.map(([k,l])=><button key={k} onClick={()=>setView(k)} className={`whitespace-nowrap px-4 py-2 rounded-lg font-semibold ${view===k?'bg-[#164A32] text-white':'text-[#164A32] bg-emerald-50'}`}>{l}</button>)}</nav></div></header>
+ <main className="max-w-6xl mx-auto px-4 py-5">{!role&&<Login p={p} pick={pick} login={login} list={Object.values(profiles)}/>}
+ {role==='patient'&&view==='onboard'&&<Onboarding p={p} setP={setP} link={lnk[pk]} setLink={v=>setLnk(l=>({...l,[pk]:v}))} start={done[pk]?8:0} go={v=>{setView(v);setDone(d=>({...d,[pk]:true}))}}/>}
+ {role==='patient'&&view==='plan'&&(lnk[pk]==='linked'?<Plan {...{p,setP,picks,setPicks:setPicksA,eaten,setEaten,chosen,total,status,setStatus}} ex={allEx}/>:<NoDoctor p={p} lk={lnk[pk]} onLink={()=>setView('onboard')}/>)}
+ {role==='doctor'&&view==='doctor'&&(lnk[pk]==='linked'?<Doctor {...{p,setP:setPDoc,chosen,eaten,total,status,setStatus}}/>:<LinkRequest p={p} lk={lnk[pk]} onAccept={()=>{setLnk(l=>({...l,[pk]:'linked'}));setStatus('pending')}} onDecline={()=>{setLnk(l=>({...l,[pk]:'none'}));setP({...p,doctor:null})}}/>)}
+ {role==='doctor'&&view==='dash'&&<Dashboard profiles={profiles} lnk={lnk} appr={appr} eatenAll={eatenAll} picksAll={picksAll} open={k=>{setPk(k);setView('doctor')}}/>}{role==='sponsor'&&<Impact/>}</main></div></div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>
